@@ -20,16 +20,16 @@ Moorsyl is a communications platform built for Mauritania. With one SDK you can:
 ```
 Your server                      Your Flutter app
 ──────────────────────           ──────────────────────
-smsSend(...)        ←sk_live_…   verifySend(...)  ←pk_live_…
-smsGet(...)                      verifyCheck(...) ←pk_live_…
+smsSend(...)        ←sk_…        verifySend(...)  ←pk_…
+smsGet(...)                      verifyCheck(...) ←pk_…
 ```
 
 There are two key types and they map directly to which parts of the SDK you can call from where:
 
-| Key             | Prefix      | What it unlocks                  | Safe to ship in app?       |
-| --------------- | ----------- | -------------------------------- | -------------------------- |
-| **Secret**      | `sk_live_…` | `SMSApi` — send & fetch messages | **No** — server only       |
-| **Publishable** | `pk_live_…` | `VerifyApi` — send & check OTPs  | **Yes** — browser & mobile |
+| Key             | Prefix | What it unlocks                  | Safe to ship in app?       |
+| --------------- | ------ | -------------------------------- | -------------------------- |
+| **Secret**      | `sk_…` | `SMSApi` — send & fetch messages | **No** — server only       |
+| **Publishable** | `pk_…` | `VerifyApi` — send & check OTPs  | **Yes** — browser & mobile |
 
 The rule of thumb: everything in `SMSApi` needs a secret key and must live on your backend. Everything in `VerifyApi` takes a publishable key and can be called directly from Flutter with no backend in the middle.
 
@@ -54,7 +54,7 @@ dependencies:
 
 ## SMS — server-side only
 
-The SMS API requires a **secret key**. Never include `sk_live_…` in a Flutter app.
+The SMS API requires a **secret key**. Never include `sk_…` in a Flutter app.
 
 ### Send a message
 
@@ -62,7 +62,7 @@ The SMS API requires a **secret key**. Never include `sk_live_…` in a Flutter 
 import 'package:moorsyl/moorsyl.dart';
 
 final client = Moorsyl();
-client.setApiKey('ApiKey', 'sk_live_...');
+client.setApiKey('ApiKey', 'sk_...');
 
 final smsApi = client.getSMSApi();
 
@@ -92,7 +92,7 @@ print('${msg.status.name}'); // pending | processing | sent | failed
 
 ## Verify — safe to call from Flutter
 
-The Verify API uses a **publishable key** (`pk_live_…`). You can embed it directly in your Flutter app.
+The Verify API uses a **publishable key** (`pk_…`). You can embed it directly in your Flutter app.
 
 The flow is always two steps:
 
@@ -108,7 +108,7 @@ The flow is always two steps:
 import 'package:moorsyl/moorsyl.dart';
 
 final client = Moorsyl();
-client.setApiKey('ApiKey', 'pk_live_...'); // publishable key — safe in Flutter
+client.setApiKey('ApiKey', 'pk_...'); // publishable key — safe in Flutter
 
 final verifyApi = client.getVerifyApi();
 
